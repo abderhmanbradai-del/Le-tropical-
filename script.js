@@ -1,5 +1,6 @@
-const ORDER=["entrees","salades","pasta","pizza-rouge","pizza-blanche","burgers","sandwichs","tacos","frites","plats","kids","healthy","desserts","boissons","mocktails","jus","cafe"];
-const NAV=[["Entrées","entrees"],["Salades","salades"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Plats","plats"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Cafés","cafe"],["Infos","infos"]];
+const NAV=[["Entrées","entrees"],["Salades","salades"],["Plats","plats"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Cafés","cafe"],["Infos","infos"]];
+// L'ordre de la page suit l'ordre des boutons ci-dessus (les pizzas sauce blanche suivent les pizzas sauce rouge).
+const ORDER=NAV.map(n=>n[1]).filter(id=>id!=="infos").flatMap(id=>id==="pizza-rouge"?[id,"pizza-blanche"]:[id]);
 // Photo en bannière au-dessus d'une catégorie : identifiant de section -> fichier dans images/banners/ (sans .jpg).
 const BANNER={entrees:"entrees","pizza-rouge":"pizzas",burgers:"burgers",plats:"plats",frites:"frites",desserts:"desserts",mocktails:"mocktails",jus:"jus",cafe:"cafes"};
 // Plats mis en avant (étiquette « Signature »). À modifier librement.
@@ -9,6 +10,8 @@ const INFO={Adresse:"",Téléphone:"",Horaires:"",Instagram:""};
 
 const $=s=>document.querySelector(s),byId=Object.fromEntries(MENU.map(s=>[s.id,s]));
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Les suppléments des pizzas sont affichés dans un encadré à la fin des pizzas (voir SUPPL plus bas).
+delete byId["pizza-blanche"].note;
 const price=p=>p==="—"?"—":p+" <small>DA</small>";
 function html(id){
   const s=byId[id],b=BANNER[id];
@@ -17,6 +20,9 @@ function html(id){
 }
 const info=Object.entries(INFO).filter(([,v])=>v).map(([k,v])=>`<li><b>${k}</b><br>${esc(v)}</li>`).join("");
 $("#menu").innerHTML=ORDER.map(html).join("")+`<section id="infos"><div class="sh"><h2>Le restaurant</h2></div><div class="gal"><img src="images/facade.jpg" alt="Façade du restaurant Le Tropical" loading="lazy"><img src="images/salle-orange.jpg" alt="Salle du restaurant" loading="lazy"><img src="images/salle-lampes.jpg" alt="Salle et luminaires" loading="lazy"></div>${info?`<ul class="info">${info}</ul>`:""}</section>`;
+// Suppléments des pizzas : [prix en DA, ingrédients]. Modifiez librement.
+const SUPPL=[["50","Œuf"],["150","Champignons, câpres, camembert"],["200","Poulet, viande, thon, poulet fumé, mozzarella, miel, noix"],["250","Roquefort, chèvre, cheddar, gruyère, pesto, anchois"],["300","Crevettes"],["400","Saumon"]];
+$("#pizza-blanche").insertAdjacentHTML("beforeend",`<div class="suppl"><h3>Suppléments pizzas</h3><p>Ajoutez des ingrédients à votre pizza</p>${SUPPL.map(([p,t])=>`<div class="s"><b>+ ${p} DA</b><span>${t}</span></div>`).join("")}</div>`);
 $("#nav").innerHTML=NAV.map(([t,id])=>`<a href="#${id}">${t}</a>`).join("");
 const alias={"pizza-blanche":"pizza-rouge"};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=alias[e.target.id]||e.target.id,nav=$("#nav");nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.hash==="#"+id));const on=nav.querySelector(".on");on&&nav.scrollTo({left:on.offsetLeft-24,behavior:"smooth"})}}),{rootMargin:"-140px 0px -70% 0px"});

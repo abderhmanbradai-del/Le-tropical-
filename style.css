@@ -36,5 +36,11 @@ h2{font:600 clamp(2rem,6vw,2.7rem)/1.1 'Cormorant Garamond',serif;color:var(--iv
 .info{list-style:none;padding:0;margin-top:10px}.info li{padding:10px 0;border-bottom:1px solid var(--line)}.info b{color:var(--gold)}
 footer{background:#071F18;text-align:center;padding:26px 16px;color:var(--muted);font-size:.85rem}
 footer img{width:60px;border-radius:50%;margin-bottom:8px}
+.suppl{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px}
+.suppl h3{font:600 1.5rem 'Cormorant Garamond',serif;color:var(--gold)}
+.suppl>p{color:var(--muted);font-size:.85rem;margin:2px 0 10px}
+.suppl .s{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.suppl .s b{flex:none;min-width:92px;color:var(--gold);font-weight:600}
+.suppl .s span{color:var(--ivory)}
 @media(min-width:700px){.list{grid-template-columns:1fr 1fr}.banner img{aspect-ratio:16/9;max-height:560px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
