@@ -20,7 +20,7 @@ const MENU = [
 "Crispy tenders|900|Aiguillettes de poulet croustillantes, frites et sauce maison.",
 "Poulet pané|1100|Filet de poulet croustillant dehors, tendre dedans, garniture du jour.",
 "Steak haché mozza|1300|Steak haché farci à la mozzarella fondante, accompagné de sa garniture.",
-"Entrecôte grillée|1700|Entrecôte de bœuf grillée selon votre cuisson, garniture du jour.",
+"Entrecôte grillée|1700|Entrecôte de bœuf grillée selon votre cuisson préférée.",
 "Bœuf Stroganov|1900|Émincé de bœuf sauté à la minute, oignons fondants, sauce crémeuse aux champignons de Paris, garniture du jour."]},
 {id:"kids",t:"Tropi-Kids",items:[
 "Mini pizza + frites + mini jus|550|","Burger + frites + mini jus|650|","Nuggets + frites + mini jus|650|"]},
@@ -116,4 +116,3 @@ const MENU = [
 "Pâte de pistache|600|","Pâte de pistache, pistache|650|"],
  note:"Au choix en crêpe, gaufre ou pancakes. Desserts du jour à découvrir en vitrine."}
 ];
-

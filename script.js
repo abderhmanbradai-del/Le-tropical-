@@ -1,4 +1,4 @@
-const NAV=[["Entrées","entrees"],["Salades","salades"],["Plats","plats"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Cafés","cafe"],["Infos","infos"]];
+const NAV=[["Entrées","entrees"],["Plats","plats"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Cafés","cafe"],["Infos","infos"]];
 // L'ordre de la page suit l'ordre des boutons ci-dessus (les pizzas sauce blanche suivent les pizzas sauce rouge).
 const ORDER=NAV.map(n=>n[1]).filter(id=>id!=="infos").flatMap(id=>id==="pizza-rouge"?[id,"pizza-blanche"]:[id]);
 // Photo en bannière au-dessus d'une catégorie : identifiant de section -> fichier dans images/banners/ (sans .jpg).
@@ -12,10 +12,14 @@ const $=s=>document.querySelector(s),byId=Object.fromEntries(MENU.map(s=>[s.id,s
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Les notes de suppléments sont remplacées par des encadrés (voir BOX plus bas).
 ["pizza-blanche","tacos","burgers"].forEach(id=>delete byId[id].note);
+// Les salades sont regroupées avec les entrées dans une seule catégorie « Entrées ».
+if(byId.salades)byId.entrees.items.push(...byId.salades.items);
+// Si une description contient « Supplément xxx +250 DA », le supplément s'affiche dans une pastille claire sous la description.
+const desc=d=>{if(!d)return"";const m=d.match(/\s*Supplément (.+?) \+(\d+) DA\.?/);if(!m)return `<p>${esc(d)}</p>`;const r=d.replace(m[0],"").trim();return (r?`<p>${esc(r)}</p>`:"")+`<p class="xp"><span class="x"><strong>+ ${m[2]} DA</strong> Supplément ${esc(m[1])}</span></p>`};
 const price=p=>p==="—"?"—":p+" <small>DA</small>";
 function html(id){
   const s=byId[id],b=BANNER[id];
-  const rows=s.items.map(l=>l.split("|")).map(([n,p,d])=>`<div class="row"><div><b>${esc(n)}</b>${SIGNATURE.includes(n)?'<em>Signature</em>':""}<i></i><span class="price">${price(p)}</span></div>${d?`<p>${esc(d)}</p>`:""}</div>`).join("");
+  const rows=s.items.map(l=>l.split("|")).map(([n,p,d])=>`<div class="row"><div><b>${esc(n)}</b>${SIGNATURE.includes(n)?'<em>Signature</em>':""}<i></i><span class="price">${price(p)}</span></div>${desc(d)}</div>`).join("");
   return `<section id="${id}"><div class="sh"><h2>${s.t}</h2></div>${b?`<figure class="banner"><img src="images/banners/${b}.jpg" alt="Photos : ${esc(s.t)}" loading="lazy"></figure>`:""}${s.note?`<p class="note">${esc(s.note)}</p>`:""}<div class="list">${rows}</div></section>`;
 }
 const info=Object.entries(INFO).filter(([,v])=>v).map(([k,v])=>`<li><b>${k}</b><br>${esc(v)}</li>`).join("");
