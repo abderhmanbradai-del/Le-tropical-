@@ -1,8 +1,8 @@
-const NAV=[["Entrées","entrees"],["Plats","plats"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Cafés","cafe"],["Infos","infos"]];
+const NAV=[["Entrées","entrees"],["Plats","plats"],["Pastas","pasta"],["Pizzas","pizza-rouge"],["Burgers","burgers"],["Sandwichs","sandwichs"],["Tacos","tacos"],["Frites","frites"],["Kids","kids"],["Healthy","healthy"],["Desserts","desserts"],["Boissons","boissons"],["Mocktails","mocktails"],["Jus","jus"],["Milkshakes","milkshakes"],["Glacés","cafe-froid"],["Chauds","cafe-chaud"],["Infos","infos"]];
 // L'ordre de la page suit l'ordre des boutons ci-dessus (les pizzas sauce blanche suivent les pizzas sauce rouge).
 const ORDER=NAV.map(n=>n[1]).filter(id=>id!=="infos").flatMap(id=>id==="pizza-rouge"?[id,"pizza-blanche"]:[id]);
 // Photo en bannière au-dessus d'une catégorie : identifiant de section -> fichier dans images/banners/ (sans .jpg).
-const BANNER={entrees:"entrees","pizza-rouge":"pizzas",burgers:"burgers",plats:"plats",frites:"frites",desserts:"desserts",mocktails:"mocktails",jus:"jus",cafe:"cafes"};
+const BANNER={entrees:"entrees","pizza-rouge":"pizzas",burgers:"burgers",plats:"plats",frites:"frites",desserts:"desserts",mocktails:"mocktails",jus:"jus","cafe-froid":"cafes"};
 // Plats mis en avant (étiquette « Signature »). À modifier librement.
 const SIGNATURE=["Burrata fiesta","Le Tropical suprême","Salade Le Tropical","Camembert croquant","Bœuf Stroganov"];
 // Infos affichées en bas de page : remplissez les champs voulus.

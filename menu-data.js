@@ -69,10 +69,10 @@ const MENU = [
 "Le Tropical suprême|1050|Double steak haché, gouda, gruyère, camembert, mozzarella, fromage fondu, sauce maison."],
  note:"Sauce supplémentaire pour burger : 350 DA."},
 {id:"sandwichs",t:"Sandwichs",items:[
-"Chicken|500|Poulet grillé, laitue, tomate, sauce à l'ail.",
+"Chicken|450|Poulet grillé, laitue, tomate, sauce à l'ail.",
 "Poulet mariné|500|Blanc de poulet mariné, laitue, tomate, gouda, sauce à l'ail.",
 "Mexicain piquant|500|Poulet, poivrons, oignons, sauce piquante.",
-"Beef|500|Steak haché, laitue, tomate, oignons, gouda, cornichons, sauce maison.",
+"Beef|500|Steak haché, laitue, tomate, gouda, sauce maison.",
 "Crispy'sun|500|Poulet crispy, laitue, tomate, cornichons, gouda, sauce à l'ail.",
 "Dolce Burrata|750|Steak haché, burrata, pesto, tomate, huile d'olive, herbes de Provence.",
 "Tunisien|500|Thon, harissa, œuf frit, olives vertes, tomates, oignons.",
@@ -99,14 +99,16 @@ const MENU = [
 "2 tartines pain complet, banane, beurre de cacahuète|500|",
 "Pancakes healthy miel pur, fruits secs|700|"]},
 {id:"boissons",t:"Boissons",items:[
-"Eau plate 0,5 L|50|","Eau plate 1 L / 1,5 L|100|","Eau gazeuse|80|","Eau gazeuse 1 L|150|","Canette|100|","Boisson gazeuse 1 L|150|","Jus 30 cl|80|"]},
+"Eau plate 0,5 L|50|","Eau plate 1 L / 1,5 L|100|","Eau gazeuse|80|","Canette|100|","Boisson gazeuse 1 L|150|","Jus 30 cl|80|"]},
 {id:"mocktails",t:"Mocktails",items:[
 "Classic mojito|350|","Litchi mojito|400|","Black mojito|400|","Blue lagoon|450|","Passion paradise|550|","Tropical madness|550|","Piña colada|600|"]},
-{id:"jus",t:"Jus naturels & Milkshakes",items:[
-"Jus citron|300|","Jus orange|300|","Jus fraise / banane / pêche / pomme / poire|450|","Jus cocktail de fruits|500|","Jus d'ananas|600|",
-"Milkshake fraise / banane / pêche / pomme / poire|450|","Milkshake chocolat|450|","Milkshake cocktail de fruits|500|","Milkshake chocolat banane|550|","Milkshake avocat banane noix|750|"]},
-{id:"cafe",t:"Café, thé & glacés",items:[
-"Frappuccino caramel|500|","Frappuccino mocha|550|","Iced tea|200|","Iced coffee|250|","Iced mocha latté|400|","Iced pistachio latté|600|","Iced spéculoos latté|650|",
+{id:"jus",t:"Jus naturels",items:[
+"Jus citron|300|","Jus orange|300|","Jus fraise / banane / pêche / pomme / poire|450|","Jus cocktail de fruits|500|","Jus d'ananas|600|"]},
+{id:"milkshakes",t:"Milkshakes",items:[
+"Milkshake fraise / banane / pêche / pomme|450|","Milkshake chocolat|450|","Milkshake cocktail de fruits|500|","Milkshake chocolat banane|550|","Milkshake avocat banane noix|750|"]},
+{id:"cafe-froid",t:"Frappuccinos & Glacés",items:[
+"Frappuccino caramel|500|","Frappuccino mocha|550|","Iced tea|200|","Iced coffee|250|","Iced mocha latté|400|","Iced pistachio latté|600|","Iced spéculoos latté|650|"]},
+{id:"cafe-chaud",t:"Café, thé & boissons chaudes",items:[
 "Thé infusion|150|","Thé à la menthe|200|Selon disponibilité.","Café en capsule|—|Sélection selon disponibilité. Prix auprès de votre serveur.",
 "Café latté|250|","Café crème|250|","Cappuccino|300|","Caramel macchiato|350|","Chocolat chaud|450|"]},
 {id:"desserts",t:"Desserts",items:[
